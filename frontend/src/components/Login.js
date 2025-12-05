@@ -1,116 +1,104 @@
 import React, { useState } from "react";
-import { Link } from "react-router-dom";
-import "./Login.css";
-import image from "../assets/image.png";
-import googleIcon from "../assets/google-icon.png";
-import facebookIcon from "../assets/facebook-icon.png";
-import appleIcon from "../assets/apple-icon.png";
+import AuthLayout from "../auth/AuthLayout";
+import "../auth/auth.css";
 
 const Login = () => {
-  const [formData, setFormData] = useState({ email: "", password: "" });
-  const [message, setMessage] = useState("");
+  const [form, setForm] = useState({
+    email: "",
+    password: "",
+    remember: true,
+  });
 
   const handleChange = (e) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
+    const { name, value, type, checked } = e.target;
+    setForm((prev) => ({
+      ...prev,
+      [name]: type === "checkbox" ? checked : value,
+    }));
   };
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = (e) => {
     e.preventDefault();
-
-    try {
-<<<<<<< HEAD
-      const res = await fetch("http://localhost:5000/api/auth/login", {
-
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(formData),
-=======
-      const res = await fetch("http://localhost:3000/api/auth/login", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify(formData)
->>>>>>> 483fb3c7969c56b545a1a151b9f35d9e46855ae5
-      });
-
-      const data = await res.json();
-
-      if (res.ok) {
-        setMessage("Login successful!");
-<<<<<<< HEAD
-        // You can store token in localStorage and redirect if needed
-=======
-        // Redirect or store token if using authentication
->>>>>>> 483fb3c7969c56b545a1a151b9f35d9e46855ae5
-      } else {
-        setMessage(data.message || "Login failed.");
-      }
-    } catch (error) {
-      setMessage("Error connecting to server.");
-      console.error("Login error:", error);
-    }
+    console.log("Login form:", form);
+    // later: call backend login API here
   };
 
   return (
-    <div className="container">
-      <div className="image-section">
-        <img src={image} alt="AI Learning" />
-      </div>
-      <div className="login-section">
-        <h2>Welcome Back!</h2>
-        <p>Log in to continue your AI learning journey.</p>
-        <form onSubmit={handleSubmit}>
-          <div className="input-box">
-            <label htmlFor="email">Email</label>
+    <AuthLayout>
+      <div className="auth-card">
+        <h2 className="auth-title">Welcome Back</h2>
+        <p className="auth-description">
+          Access your AI‑powered learning dashboard.
+        </p>
+
+        <form onSubmit={handleSubmit} className="auth-form">
+          <label className="auth-label">
+            Email Address
             <input
               type="email"
-              id="email"
               name="email"
-              required
-              autoComplete="email"
-              value={formData.email}
+              value={form.email}
               onChange={handleChange}
+              className="auth-input"
+              placeholder="Enter your email"
+              required
             />
-          </div>
-          <div className="input-box">
-            <label htmlFor="password">Password</label>
+          </label>
+
+          <label className="auth-label">
+            Password
             <input
               type="password"
-              id="password"
               name="password"
-              required
-              autoComplete="current-password"
-              value={formData.password}
+              value={form.password}
               onChange={handleChange}
+              className="auth-input"
+              placeholder="Enter your password"
+              required
             />
+          </label>
+
+          <div className="auth-row">
+            <label className="auth-checkbox">
+              <input
+                type="checkbox"
+                name="remember"
+                checked={form.remember}
+                onChange={handleChange}
+              />
+              <span>Keep me logged in</span>
+            </label>
+            <button
+              type="button"
+              className="auth-link-button"
+              onClick={() => console.log("Forgot password clicked")}
+            >
+              Forgot Password?
+            </button>
           </div>
-          <div className="forgot-signup">
-<<<<<<< HEAD
-            <Link to="/forgot-password">Forgot Password?</Link>
-=======
-            <Link to="/forgot">Forgot Password?</Link>
->>>>>>> 483fb3c7969c56b545a1a151b9f35d9e46855ae5
-            <Link to="/signup">Sign Up</Link>
+
+          <button type="submit" className="auth-primary-btn">
+            Login
+          </button>
+
+          <div className="auth-divider">
+            <span>or</span>
           </div>
-          <button type="submit" className="login-btn">Login</button>
+
+          <button type="button" className="auth-social-btn google">
+            Sign in with Google
+          </button>
+          <button type="button" className="auth-social-btn apple">
+            Sign in with Apple
+          </button>
+
+          <p className="auth-footer-text">
+            Don&apos;t have an account?
+            <a href="/signup" className="auth-link"> Sign Up</a>
+          </p>
         </form>
-        <p style={{ color: "blue" }}>{message}</p>
-        <div className="social-login">
-          <button type="button" className="google-btn">
-            <img src={googleIcon} alt="Google Logo" /> Continue with Google
-          </button>
-          <button type="button" className="facebook-btn">
-            <img src={facebookIcon} alt="Facebook Logo" /> Continue with Facebook
-          </button>
-          <button type="button" className="apple-btn">
-            <img src={appleIcon} alt="Apple Logo" /> Continue with Apple
-          </button>
-        </div>
       </div>
-    </div>
+    </AuthLayout>
   );
 };
 
